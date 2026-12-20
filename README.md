@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Redlumb OS
 
-## Getting Started
+An internal operations platform for an agency that runs work for several client companies at once. Each person signs in and lands on the view that fits their role: the CEO and managers see the whole agency, employees see their own work.
 
-First, run the development server:
+> **Status:** prototype v0.1. Sign-in, role-based routing, the CEO dashboard and task creation work against a live Supabase backend. The employee and company pages still use sample data, and the Tasks, Chat, Calendar, Reports and Settings pages in the sidebar are planned.
 
+## Why it exists
+Work across several client companies was tracked in chats, sheets and memory. Nobody had one place to see who was doing what, for which client, and what was overdue. Redlumb OS puts the agency's people, clients and tasks in one system, with each role seeing only what it needs.
+
+## What works now
+- **Sign-in with Supabase Auth.** After login the app looks up the user's profile and sends them to the right place by role: CEO and Manager to `/dashboard`, Employee to `/employee`.
+- **CEO dashboard with live numbers:** employee count, client companies, open tasks and completed tasks, plus the five most recent tasks and who they are assigned to.
+- **Task creation:** title, description, priority (Low to Critical), due date, assignee, client company and an optional file attachment, stored in Supabase Storage.
+- **Shared layout:** sidebar navigation, a header with the signed-in user's initials and role, and logout.
+
+## Roles
+| Role | Lands on | Sees |
+|---|---|---|
+| CEO | `/dashboard` | Whole agency: people, clients, all tasks |
+| Manager | `/dashboard` | Same control panel (manager-specific scope planned) |
+| Employee | `/employee` | Their assigned tasks and progress |
+
+## Planned
+- Task board with status changes and filters
+- Company workspaces with per-client progress from real data
+- Team chat, calendar and reports
+- Row-level security so each role can only read its own data in the database, not just in the UI
+
+## Stack
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Supabase (Auth, Postgres, Storage)
+
+## Data model (Supabase)
+- `users`: `auth_id`, `name`, `role` (CEO, Manager, Employee)
+- `companies`: client companies
+- `tasks`: `title`, `description`, `priority`, `status`, `due_date`, `assigned_to`, `assigned_by`, `company_id`, `file_url`, `created_at`
+- Storage bucket `task-files` for attachments
+
+## Run it locally
+```bash
+npm install
+```
+Create `.env.local` in the project root with your own Supabase project's values:
+```
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+Then:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open http://localhost:3000. `.env*` files are git-ignored, so keys never get committed.
