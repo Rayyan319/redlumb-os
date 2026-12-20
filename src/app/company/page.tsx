@@ -1,13 +1,13 @@
 export default function CompanyPage() {
   const companies = [
     {
-      name: "Baynoon Realty",
+      name: "Client A",
       tasks: 18,
       employees: 4,
       progress: 72,
     },
     {
-      name: "Alif Holdings",
+      name: "Client B",
       tasks: 9,
       employees: 3,
       progress: 41,

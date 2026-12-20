@@ -21,7 +21,7 @@ export default function EmployeeDashboardPage() {
 
         <div className="space-y-4">
           <TaskItem
-            title="Update Baynoon Homepage"
+            title="Update Client A Homepage"
             priority="High"
             status="In Progress"
           />
